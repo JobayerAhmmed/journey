@@ -1,0 +1,19 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Logs and secrets
+*.log
+.env
+.env.*
