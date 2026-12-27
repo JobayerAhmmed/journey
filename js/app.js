@@ -19,6 +19,8 @@
     var parts = ref.split("|");
     var m = parts[0].trim().split(" ");
     var a = el("a");
+    a.target = "_blank";
+    a.rel = "noopener";
     if (m[0] === "quran") {
       a.href = "https://quran.com/" + m[1].replace(":", "/");
       a.textContent = "Qur’an " + m[1].replace("-", "–");
