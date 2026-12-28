@@ -14,7 +14,7 @@ addCategory({
     items: [
       { text: "The Prophet ﷺ named it among the greatest of the major sins, next to shirk.", src: ["bukhari 5976"] },
       { text: "The Lord’s anger is in the parent’s anger.", src: ["tirmidhi 1899 | sahih (al-Albani)"] },
-      { text: "“Let him be humbled,” the Prophet ﷺ repeated, about the one whose parents reach old age in their lifetime and who still does not enter Paradise.", src: ["muslim 2551a"] }
+      { text: "“Let him be humbled into dust,” the Prophet ﷺ repeated, about the one whose parents reach old age in their lifetime and who still does not enter Paradise.", src: ["muslim 2551a"] }
     ],
     back: "Ask their forgiveness while they are alive. If they have died, pray for them and give charity on their behalf."
   }

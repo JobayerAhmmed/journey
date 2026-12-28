@@ -4,7 +4,8 @@ addCategory({
   good: {
     name: "Praying the five daily prayers",
     items: [
-      { text: "Like bathing in a river at your door five times a day until no dirt is left, the prayers wash away sins. Those who carefully maintain them “will inherit al-Firdaus. They will abide therein eternally.”", src: ["bukhari 528", "quran 23:9-11"] },
+      { text: "Like bathing in a river at your door five times a day until no dirt is left, the prayers wash away sins.", src: ["bukhari 528"] },
+      { text: "Those who carefully maintain their prayers “will inherit al-Firdaus. They will abide therein eternally.”", src: ["quran 23:9-11"] },
       { text: "Those who believe, do righteous deeds, pray and give zakah “will have their reward with their Lord, and there will be no fear concerning them, nor will they grieve.”", src: ["quran 2:277"] }
     ]
   },

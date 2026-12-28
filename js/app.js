@@ -95,13 +95,21 @@
   var topicSelect = document.getElementById("topic-select");
   var topics = {};
 
+  // Qur'an verses, then hadith, each keeping the order of the data file.
+  function versesFirst(items) {
+    function isVerse(it) { return it.src[0].indexOf("quran ") === 0; }
+    return items.filter(isVerse).concat(items.filter(function (it) { return !isVerse(it); }));
+  }
+
   function sideCard(cat, type) {
     var side = cat[type];
     var box = el("article", "side " + type);
     var head = el("header");
-    head.append(el("p", "", type === "good" ? "Glad tidings" : "Warning"), el("h4", "", side.name));
+    head.append(el("h4", "", side.name));
+    // Colour alone tells the sides apart on screen, so name them for screen readers.
+    box.setAttribute("aria-label", (type === "good" ? "Glad tidings: " : "Warning: ") + side.name);
     var body = el("div", "side-body");
-    side.items.forEach(function (it) {
+    versesFirst(side.items).forEach(function (it) {
       var item = el("div", "item");
       item.append(el("p", "", it.text), sources(it.src));
       body.append(item);
@@ -111,10 +119,24 @@
     return box;
   }
 
-  function goToTopic(id) {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var settling = 0; // timer: set while a smooth scroll to a chosen topic is running
+
+  function goToTopic(id, smooth) {
     var t = topics[id];
-    list.scrollTop = t.offsetTop - list.offsetTop;
+    smooth = smooth && !reduceMotion.matches;
+    if (smooth) {
+      setCurrent(window.CATEGORIES.findIndex(function (c) { return c.id === id; }));
+      settle();
+    }
+    list.scrollTo({ top: t.offsetTop - list.offsetTop, behavior: smooth ? "smooth" : "instant" });
     t.focus({ preventScroll: true });
+  }
+
+  // Keep the chosen topic marked, not each one passed, until scrolling stops.
+  function settle() {
+    clearTimeout(settling);
+    settling = setTimeout(function () { settling = 0; markTopic(); }, 150);
   }
 
   window.CATEGORIES.forEach(function (cat) {
@@ -127,11 +149,11 @@
     topics[cat.id] = topic;
 
     var li = el("li");
-    li.append(button("", cat.name, function () { goToTopic(cat.id); }));
+    li.append(button("", cat.name, function () { goToTopic(cat.id, true); }));
     topicNav.append(li);
     topicSelect.append(new Option(cat.name, cat.id));
   });
-  topicSelect.addEventListener("change", function () { goToTopic(topicSelect.value); });
+  topicSelect.addEventListener("change", function () { goToTopic(topicSelect.value, true); });
 
   // Mark the topic being read in the list and the drop-down.
   function markTopic() {
@@ -140,13 +162,16 @@
       if (topics[cat.id].offsetTop - list.offsetTop <= list.scrollTop + 120) current = i;
     });
     if (list.scrollTop > 0 && list.scrollTop + list.clientHeight >= list.scrollHeight - 2) current = window.CATEGORIES.length - 1;
+    setCurrent(current);
+  }
+  function setCurrent(current) {
     topicSelect.selectedIndex = current;
     Array.prototype.forEach.call(topicNav.children, function (li, i) {
       if (i === current) li.firstChild.setAttribute("aria-current", "true");
       else li.firstChild.removeAttribute("aria-current");
     });
   }
-  list.addEventListener("scroll", markTopic, { passive: true });
+  list.addEventListener("scroll", function () { if (settling) settle(); else markTopic(); }, { passive: true });
 
   // Because the panel fills the screen, the browser's Back button closes it.
   // history.back() finishes late, so "leaving" covers a quick close and reopen.

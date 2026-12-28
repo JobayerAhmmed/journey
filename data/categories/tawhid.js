@@ -1,8 +1,8 @@
 addCategory({
   id: "tawhid",
-  name: "Worship of Allah",
+  name: "Tawhid",
   good: {
-    name: "Worshipping Allah alone",
+    name: "Tawhid",
     items: [
       { text: "Whoever dies without associating anything with Allah will enter Paradise.", src: ["muslim 93a"] },
       { text: "Whoever sincerely testifies that none has the right to be worshipped but Allah, and that Muhammad ﷺ is His Messenger, Allah will save them from the Fire.", src: ["bukhari 128"] },
@@ -10,9 +10,10 @@ addCategory({
     ]
   },
   bad: {
-    name: "Shirk: worshipping others beside Allah",
+    name: "Shirk",
     items: [
-      { text: "The gravest sin. “Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills.” This is for whoever dies without repenting from it.", src: ["quran 4:48", "bukhari 5976"] },
+      { text: "“Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills.” This is for whoever dies without repenting from it.", src: ["quran 4:48"] },
+      { text: "The Prophet ﷺ named it first among the greatest of the major sins.", src: ["bukhari 5976"] },
       { text: "“Indeed, he who associates others with Allah - Allah has forbidden him Paradise, and his refuge is the Fire.”", src: ["quran 5:72"] },
       { text: "Whoever dies worshipping others along with Allah will enter the Fire.", src: ["bukhari 1238"] }
     ],

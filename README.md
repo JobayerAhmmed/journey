@@ -12,6 +12,9 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browse
 To add a category, copy a file in `data/categories/`, give it a new `id` and `name`, and add its `<script>` line to
 `index.html`. To show it on the timeline too, add the id to a stage's `good` or `bad` list.
 
+The first item of each side is the one shown on the timeline. The full page always lists Qur'an verses
+before hadith, whatever their order in the file, so give each item either a verse or a hadith, not both.
+
 Every item must cite a Qur'an verse or an authentic (sahih or hasan) hadith.
 
 ## Publishing
