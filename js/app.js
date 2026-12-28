@@ -45,30 +45,104 @@
     return q;
   }
 
-  function deed(d) {
-    var box = el("details", "deed " + d.type);
+  var categories = {};
+  window.CATEGORIES.forEach(function (c) { categories[c.id] = c; });
+
+  function wayBack(text) {
+    var p = el("p", "back");
+    p.append(el("strong", "", "The way back: "), text);
+    return p;
+  }
+
+  function button(cls, text, onClick) {
+    var b = el("button", cls, text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function card(cat, type, hint) {
+    var box = el("details", "deed " + type);
     var sum = el("summary");
-    sum.append(el("span", "deed-name", d.name),
-      el("span", "hint", d.type === "good" ? "Its reward" : "Its warning"));
+    sum.append(el("span", "deed-name", cat[type].name), el("span", "hint", hint));
     var body = el("div", "deed-body");
-    body.append(el("p", "", d.result), sources(d.src));
-    if (d.back) {
-      var b = el("p", "back");
-      b.append(el("strong", "", "The way back: "), d.back);
-      body.append(b);
-    }
     box.append(sum, body);
-    return box;
+    return { box: box, body: body };
+  }
+
+  // On the timeline: the first item only, with a way into the panel for the rest.
+  function deed(cat, type) {
+    var side = cat[type];
+    var c = card(cat, type, type === "good" ? "Its reward" : "Its warning");
+    c.body.append(el("p", "", side.items[0].text), sources(side.items[0].src));
+    if (side.back) c.body.append(wayBack(side.back));
+    var more = side.items.length - 1;
+    c.body.append(button("more", more ? "Read " + more + " more on this" : "Open this topic", function () {
+      openPanel(type, cat.id);
+    }));
+    return c.box;
   }
 
   function deedColumn(stage, type, title) {
-    var list = (stage.deeds || []).filter(function (d) { return d.type === type; });
-    if (!list.length) return null;
+    var ids = (stage[type] || []).filter(function (id) {
+      if (!categories[id]) console.error("Unknown category \"" + id + "\" in stage \"" + stage.id + "\"");
+      return categories[id];
+    });
+    if (!ids.length) return null;
     var col = el("div", "deed-col");
     col.append(el("h3", type, title));
-    list.forEach(function (d) { col.append(deed(d)); });
+    ids.forEach(function (id) { col.append(deed(categories[id], type)); });
     return col;
   }
+
+  // The panel: every category, one side at a time.
+  var panel = document.getElementById("panel");
+  var list = document.getElementById("panel-list");
+
+  function showSide(type, openId) {
+    var other = type === "good" ? "bad" : "good";
+    var target = null;
+    panel.querySelectorAll("[data-side]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.side === type));
+    });
+    list.textContent = "";
+    window.CATEGORIES.forEach(function (cat) {
+      var side = cat[type];
+      var c = card(cat, type, String(side.items.length));
+      side.items.forEach(function (it) {
+        var item = el("div", "item");
+        item.append(el("p", "", it.text), sources(it.src));
+        c.body.append(item);
+      });
+      if (side.back) c.body.append(wayBack(side.back));
+      c.body.append(button("more " + other,
+        (other === "good" ? "Glad tidings: " : "Warning: ") + cat[other].name,
+        function () { showSide(other, cat.id); }));
+      if (cat.id === openId) { c.box.open = true; target = c.box; }
+      list.append(c.box);
+    });
+    list.scrollTop = target ? target.offsetTop - list.offsetTop - 12 : 0;
+    if (target) target.querySelector("summary").focus({ preventScroll: true });
+  }
+
+  function openPanel(type, id) {
+    if (!panel.open) panel.showModal();
+    showSide(type, id);
+  }
+
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () { openPanel(b.dataset.open); });
+  });
+  panel.querySelectorAll("[data-side]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = list.querySelectorAll("details[open]");
+      var index = open.length === 1 ? Array.prototype.indexOf.call(list.children, open[0]) : -1;
+      showSide(b.dataset.side, index < 0 ? null : window.CATEGORIES[index].id);
+      b.focus();
+    });
+  });
+  panel.querySelector(".close").addEventListener("click", function () { panel.close(); });
+  panel.addEventListener("click", function (e) { if (e.target === panel) panel.close(); });
 
   stages.forEach(function (s, i) {
     var sec = el("section", "stage" + (s.dark ? " dark" : ""));

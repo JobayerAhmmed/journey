@@ -4,11 +4,15 @@ The stages of a human life in Islam, from birth to the hereafter, and the deeds 
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser to preview it.
 
-- `data/journey.js`: all stages, deeds and sources. Edit this to change content.
+- `data/journey.js`: the stages, and which categories each one shows.
+- `data/categories/`: one file per topic, holding both its glad tidings (`good`) and its warnings (`bad`).
 - `js/app.js`: turns the data into the page.
 - `css/style.css`: the design.
 
-Every deed must cite a Qur'an verse or an authentic (sahih or hasan) hadith.
+To add a category, copy a file in `data/categories/`, give it a new `id`, and add its `<script>` line to
+`index.html`. To show it on the timeline too, add the id to a stage's `good` or `bad` list.
+
+Every item must cite a Qur'an verse or an authentic (sahih or hasan) hadith.
 
 ## Publishing
 

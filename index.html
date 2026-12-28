@@ -45,6 +45,45 @@
     <p class="note">Qur’an quotations are from the Saheeh International translation. Hadith are summarised in plain English, so follow each link for the full wording. This page is a reminder, not a fatwa. No one can say what a particular person’s end will be; that judgement belongs to Allah alone. For rulings, ask a qualified scholar.</p>
   </footer>
 
+  <div class="float" role="group" aria-label="Look up by topic">
+    <button type="button" class="good" data-open="good">Glad tidings</button>
+    <button type="button" class="bad" data-open="bad">Warnings</button>
+  </div>
+
+  <dialog id="panel" aria-label="Glad tidings and warnings">
+    <div class="panel-top">
+      <div class="tabs">
+        <button type="button" class="good" data-side="good">Glad tidings</button>
+        <button type="button" class="bad" data-side="bad">Warnings</button>
+      </div>
+      <button type="button" class="close" aria-label="Close">×</button>
+    </div>
+    <div class="panel-list" id="panel-list"></div>
+  </dialog>
+
+  <!-- Categories appear in the panel in this order. -->
+  <script>
+    window.CATEGORIES = [];
+    function addCategory(c) { CATEGORIES.push(c); }
+  </script>
+  <script src="data/categories/tawhid.js"></script>
+  <script src="data/categories/prayer.js"></script>
+  <script src="data/categories/fasting.js"></script>
+  <script src="data/categories/charity.js"></script>
+  <script src="data/categories/quran.js"></script>
+  <script src="data/categories/truthfulness.js"></script>
+  <script src="data/categories/promises.js"></script>
+  <script src="data/categories/tongue.js"></script>
+  <script src="data/categories/peacemaking.js"></script>
+  <script src="data/categories/chastity.js"></script>
+  <script src="data/categories/parents.js"></script>
+  <script src="data/categories/kinship.js"></script>
+  <script src="data/categories/family.js"></script>
+  <script src="data/categories/children.js"></script>
+  <script src="data/categories/orphans.js"></script>
+  <script src="data/categories/earnings.js"></script>
+  <script src="data/categories/lending.js"></script>
+  <script src="data/categories/repentance.js"></script>
   <script src="data/journey.js"></script>
   <script src="js/app.js"></script>
 </body>
