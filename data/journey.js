@@ -27,21 +27,21 @@ window.JOURNEY = [
     text: "The record opens. From here your deeds are written, and prayer and fasting become your own duty, no longer only practice.",
     src: ["abudawud 4403 | sahih (al-Albani)"],
     good: ["tawhid", "prayer", "fasting"],
-    bad: ["prayer", "tawhid"]
+    bad: ["tawhid", "prayer"]
   },
   {
     id: "youth", name: "Youth", sky: "#c9e4ee",
     text: "Strength, desire and free time all arrive together. A young person who grows up in the worship of Allah is among the seven He will shade on the Day when there is no shade but His.",
     src: ["bukhari 660"],
-    good: ["truthfulness", "chastity"],
-    bad: ["truthfulness", "chastity"]
+    good: ["chastity", "truthfulness"],
+    bad: ["chastity", "truthfulness"]
   },
   {
     id: "adulthood", name: "Adulthood", sky: "#b9dcef",
     text: "Midday. You earn, spend, and hold power over other people’s money, work and reputations. On the Day of Judgement you will be asked how you earned your wealth and where you spent it.",
     src: ["tirmidhi 2417 | sahih (al-Albani)"],
     good: ["charity", "earnings", "promises"],
-    bad: ["charity", "earnings", "lending", "tongue", "promises"]
+    bad: ["charity", "earnings", "promises", "lending", "tongue"]
   },
   {
     id: "marriage", name: "Marriage and family", sky: "#dbe6d3",
