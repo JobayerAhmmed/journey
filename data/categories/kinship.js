@@ -1,5 +1,6 @@
 addCategory({
   id: "kinship",
+  name: "Relatives",
   good: {
     name: "Keeping family ties",
     items: [

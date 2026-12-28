@@ -1,5 +1,6 @@
 addCategory({
   id: "family",
+  name: "Spouse and family",
   good: {
     name: "Being good to your spouse and family",
     items: [

@@ -1,5 +1,6 @@
 addCategory({
   id: "fasting",
+  name: "Fasting",
   good: {
     name: "Fasting",
     items: [

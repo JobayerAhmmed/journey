@@ -1,5 +1,6 @@
 addCategory({
   id: "earnings",
+  name: "Earning",
   good: {
     name: "Earning honestly",
     items: [

@@ -1,5 +1,6 @@
 addCategory({
   id: "tawhid",
+  name: "Worship of Allah",
   good: {
     name: "Worshipping Allah alone",
     items: [

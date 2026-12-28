@@ -1,5 +1,6 @@
 addCategory({
   id: "charity",
+  name: "Charity and zakat",
   good: {
     name: "Giving charity",
     items: [

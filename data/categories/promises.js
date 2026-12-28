@@ -1,5 +1,6 @@
 addCategory({
   id: "promises",
+  name: "Promises and trusts",
   good: {
     name: "Keeping your word",
     items: [

@@ -1,5 +1,6 @@
 addCategory({
   id: "lending",
+  name: "Lending and debt",
   good: {
     name: "Being easy on those who owe you",
     items: [

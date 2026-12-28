@@ -1,5 +1,6 @@
 addCategory({
   id: "prayer",
+  name: "Prayer",
   good: {
     name: "Praying the five daily prayers",
     items: [

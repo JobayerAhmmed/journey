@@ -1,5 +1,6 @@
 addCategory({
   id: "chastity",
+  name: "Chastity",
   good: {
     name: "Refusing temptation for Allah’s sake",
     items: [

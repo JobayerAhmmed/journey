@@ -1,5 +1,6 @@
 addCategory({
   id: "tongue",
+  name: "The tongue",
   good: {
     name: "Guarding your tongue",
     items: [

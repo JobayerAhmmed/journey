@@ -1,5 +1,6 @@
 addCategory({
   id: "quran",
+  name: "The Qur’an",
   good: {
     name: "Reciting the Qur’an",
     items: [

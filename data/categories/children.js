@@ -1,5 +1,6 @@
 addCategory({
   id: "children",
+  name: "Children",
   good: {
     name: "Raising daughters well",
     items: [

@@ -1,5 +1,6 @@
 addCategory({
   id: "peacemaking",
+  name: "Peace between people",
   good: {
     name: "Making peace between people",
     items: [

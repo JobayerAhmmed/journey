@@ -1,5 +1,6 @@
 addCategory({
   id: "truthfulness",
+  name: "Truthfulness",
   good: {
     name: "Telling the truth",
     items: [

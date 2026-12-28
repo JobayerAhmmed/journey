@@ -1,5 +1,6 @@
 addCategory({
   id: "parents",
+  name: "Parents",
   good: {
     name: "Honouring your parents",
     items: [

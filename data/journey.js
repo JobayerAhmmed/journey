@@ -4,7 +4,7 @@
  * Stage:  id, name, sky (background colour), dark (true = light text), text,
  *         src [], quote {text, src}, ends [] (last stage only)
  *         good [] and bad []: ids of categories from data/categories/. The stage
- *         shows the first item of that side; the panel shows all of them.
+ *         shows the first item of that side; the full-page panel shows both sides in full.
  * Source: "quran 2:261" | "bukhari 528" | "muslim 93a" | "tirmidhi 1071" | "abudawud 495"
  *         Optional grade after a bar: "tirmidhi 1071 | hasan (al-Albani)"
  */

@@ -1,5 +1,6 @@
 addCategory({
   id: "repentance",
+  name: "Repentance",
   good: {
     name: "Repenting",
     items: [

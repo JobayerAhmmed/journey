@@ -1,5 +1,6 @@
 addCategory({
   id: "orphans",
+  name: "Orphans",
   good: {
     name: "Caring for an orphan",
     items: [

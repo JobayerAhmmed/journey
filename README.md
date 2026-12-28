@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browse
 - `js/app.js`: turns the data into the page.
 - `css/style.css`: the design.
 
-To add a category, copy a file in `data/categories/`, give it a new `id`, and add its `<script>` line to
+To add a category, copy a file in `data/categories/`, give it a new `id` and `name`, and add its `<script>` line to
 `index.html`. To show it on the timeline too, add the id to a stage's `good` or `bad` list.
 
 Every item must cite a Qur'an verse or an authentic (sahih or hasan) hadith.

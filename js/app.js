@@ -61,26 +61,19 @@
     return b;
   }
 
-  function card(cat, type, hint) {
-    var box = el("details", "deed " + type);
-    var sum = el("summary");
-    sum.append(el("span", "deed-name", cat[type].name), el("span", "hint", hint));
-    var body = el("div", "deed-body");
-    box.append(sum, body);
-    return { box: box, body: body };
-  }
-
   // On the timeline: the first item only, with a way into the panel for the rest.
   function deed(cat, type) {
     var side = cat[type];
-    var c = card(cat, type, type === "good" ? "Its reward" : "Its warning");
-    c.body.append(el("p", "", side.items[0].text), sources(side.items[0].src));
-    if (side.back) c.body.append(wayBack(side.back));
-    var more = side.items.length - 1;
-    c.body.append(button("more", more ? "Read " + more + " more on this" : "Open this topic", function () {
-      openPanel(type, cat.id);
-    }));
-    return c.box;
+    var box = el("details", "deed " + type);
+    var sum = el("summary");
+    sum.append(el("span", "deed-name", side.name),
+      el("span", "hint", type === "good" ? "Its reward" : "Its warning"));
+    var body = el("div", "deed-body");
+    body.append(el("p", "", side.items[0].text), sources(side.items[0].src));
+    if (side.back) body.append(wayBack(side.back));
+    body.append(button("more", "See its glad tidings and warnings", function () { openPanel(cat.id); }));
+    box.append(sum, body);
+    return box;
   }
 
   function deedColumn(stage, type, title) {
@@ -95,54 +88,92 @@
     return col;
   }
 
-  // The panel: every category, one side at a time.
+  // The full-page panel: every topic, glad tidings beside warnings.
   var panel = document.getElementById("panel");
   var list = document.getElementById("panel-list");
+  var topicNav = document.getElementById("topic-nav");
+  var topicSelect = document.getElementById("topic-select");
+  var topics = {};
 
-  function showSide(type, openId) {
-    var other = type === "good" ? "bad" : "good";
-    var target = null;
-    panel.querySelectorAll("[data-side]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.side === type));
+  function sideCard(cat, type) {
+    var side = cat[type];
+    var box = el("article", "side " + type);
+    var head = el("header");
+    head.append(el("p", "", type === "good" ? "Glad tidings" : "Warning"), el("h4", "", side.name));
+    var body = el("div", "side-body");
+    side.items.forEach(function (it) {
+      var item = el("div", "item");
+      item.append(el("p", "", it.text), sources(it.src));
+      body.append(item);
     });
-    list.textContent = "";
-    window.CATEGORIES.forEach(function (cat) {
-      var side = cat[type];
-      var c = card(cat, type, String(side.items.length));
-      side.items.forEach(function (it) {
-        var item = el("div", "item");
-        item.append(el("p", "", it.text), sources(it.src));
-        c.body.append(item);
-      });
-      if (side.back) c.body.append(wayBack(side.back));
-      c.body.append(button("more " + other,
-        (other === "good" ? "Glad tidings: " : "Warning: ") + cat[other].name,
-        function () { showSide(other, cat.id); }));
-      if (cat.id === openId) { c.box.open = true; target = c.box; }
-      list.append(c.box);
-    });
-    list.scrollTop = target ? target.offsetTop - list.offsetTop - 12 : 0;
-    if (target) target.querySelector("summary").focus({ preventScroll: true });
+    if (side.back) body.append(wayBack(side.back));
+    box.append(head, body);
+    return box;
   }
 
-  function openPanel(type, id) {
-    if (!panel.open) panel.showModal();
-    showSide(type, id);
+  function goToTopic(id) {
+    var t = topics[id];
+    list.scrollTop = t.offsetTop - list.offsetTop;
+    t.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll("[data-open]").forEach(function (b) {
-    b.addEventListener("click", function () { openPanel(b.dataset.open); });
+  window.CATEGORIES.forEach(function (cat) {
+    var topic = el("section", "topic");
+    topic.tabIndex = -1;
+    var pair = el("div", "pair");
+    pair.append(sideCard(cat, "good"), sideCard(cat, "bad"));
+    topic.append(el("h3", "", cat.name), pair);
+    list.append(topic);
+    topics[cat.id] = topic;
+
+    var li = el("li");
+    li.append(button("", cat.name, function () { goToTopic(cat.id); }));
+    topicNav.append(li);
+    topicSelect.append(new Option(cat.name, cat.id));
   });
-  panel.querySelectorAll("[data-side]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var open = list.querySelectorAll("details[open]");
-      var index = open.length === 1 ? Array.prototype.indexOf.call(list.children, open[0]) : -1;
-      showSide(b.dataset.side, index < 0 ? null : window.CATEGORIES[index].id);
-      b.focus();
+  topicSelect.addEventListener("change", function () { goToTopic(topicSelect.value); });
+
+  // Mark the topic being read in the list and the drop-down.
+  function markTopic() {
+    var current = 0;
+    window.CATEGORIES.forEach(function (cat, i) {
+      if (topics[cat.id].offsetTop - list.offsetTop <= list.scrollTop + 120) current = i;
     });
+    if (list.scrollTop > 0 && list.scrollTop + list.clientHeight >= list.scrollHeight - 2) current = window.CATEGORIES.length - 1;
+    topicSelect.selectedIndex = current;
+    Array.prototype.forEach.call(topicNav.children, function (li, i) {
+      if (i === current) li.firstChild.setAttribute("aria-current", "true");
+      else li.firstChild.removeAttribute("aria-current");
+    });
+  }
+  list.addEventListener("scroll", markTopic, { passive: true });
+
+  // Because the panel fills the screen, the browser's Back button closes it.
+  // history.back() finishes late, so "leaving" covers a quick close and reopen.
+  var leaving = false;
+  function openPanel(id) {
+    panel.showModal();
+    if (!leaving) history.pushState({ panel: true }, "");
+    if (id) goToTopic(id);
+    markTopic();
+  }
+  if (history.state && history.state.panel) history.replaceState(null, "");
+  window.addEventListener("popstate", function () {
+    if (leaving) {
+      leaving = false;
+      if (panel.open) history.pushState({ panel: true }, "");
+    } else if (panel.open) {
+      panel.close();
+    }
   });
+  panel.addEventListener("close", function () {
+    if (!leaving && history.state && history.state.panel) {
+      leaving = true;
+      history.back();
+    }
+  });
+  document.getElementById("open-panel").addEventListener("click", function () { openPanel(); });
   panel.querySelector(".close").addEventListener("click", function () { panel.close(); });
-  panel.addEventListener("click", function (e) { if (e.target === panel) panel.close(); });
 
   stages.forEach(function (s, i) {
     var sec = el("section", "stage" + (s.dark ? " dark" : ""));
