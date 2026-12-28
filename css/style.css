@@ -5,8 +5,8 @@
   --bad: #923522;
   --paper: #fffdf8;
   --light: #ffd58a;
-  --serif: "Alegreya", "Amiri", Georgia, serif;
-  --sans: "Alegreya Sans", "Amiri", "Segoe UI", sans-serif;
+  --serif: "Alegreya", "Noto Serif Bengali", "Amiri", Georgia, serif;
+  --sans: "Alegreya Sans", "Hind Siliguri", "Amiri", "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -19,14 +19,23 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 blockquote p { font: italic 400 1.375rem/1.45 var(--serif); }
 cite { display: block; margin-top: .35rem; font-style: normal; font-size: 1rem; }
 
+/* Bengali letters are taller and have no true italic. */
+body:lang(bn) { line-height: 1.7; }
+:is(h1, h2, .gate h3, .topic h3):lang(bn) { line-height: 1.35; }
+blockquote p:lang(bn) { font-style: normal; font-size: 1.25rem; line-height: 1.7; }
+
 /* Before dawn */
 .hero {
+  position: relative;
   min-height: 100vh; padding: 12vh 1.5rem 45vh;
   color: #f7eee4;
   background:
     radial-gradient(circle at 50% 100%, #ffe3ad 0, #ffd08f 5rem, #ffc18a55 5.1rem, transparent 22rem),
     linear-gradient(#141838 0, #1d2247 50%, #6a4a72 74%, #dd9788 90%, #f6cdb0 100%);
 }
+.lang { position: absolute; top: 1.25rem; right: 1.25rem; display: flex; padding: 3px; border: 1px solid #f7eee480; border-radius: 99px; }
+.lang button { padding: .45rem 1rem; border: 0; border-radius: 99px; background: none; color: inherit; font: 500 1rem/1.3 var(--sans); cursor: pointer; }
+.lang [aria-pressed="true"] { background: #f7eee4; color: var(--night); }
 .hero-text { max-width: 36rem; margin: 0 auto; display: grid; gap: 1.75rem; }
 h1 { font-size: clamp(3.25rem, 11vw, 6rem); }
 
@@ -101,14 +110,19 @@ summary:hover .hint { text-decoration: underline; }
 /* Glad tidings and warnings */
 .float {
   position: fixed; z-index: 3; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%);
-  display: flex; padding: 0; overflow: hidden; border: 2px solid #fffdf8; border-radius: 99px; box-shadow: 0 3px 14px #10142b55;
-  color: #fff; font: 700 1.0625rem/1 var(--sans); white-space: nowrap; cursor: pointer;
+  display: flex; gap: .5rem;
 }
-.float span { padding: .9rem 1.4rem; }
+.float button {
+  display: flex; padding: 0; overflow: hidden; border: 2px solid #fffdf8; border-radius: 99px; box-shadow: 0 3px 14px #10142b55;
+  color: #fff; font: 700 1.0625rem/1.3 var(--sans); white-space: nowrap; cursor: pointer;
+}
+.float span { padding: .75rem 1.25rem; }
+.float .lang-toggle { padding: .75rem 1.1rem; background: var(--night); }
+.panel-top .lang-toggle { flex: none; padding: .5rem .9rem; border: 1px solid #23263f80; border-radius: 99px; background: none; color: inherit; font: 500 1rem/1.3 var(--sans); cursor: pointer; }
 .good { --tone: var(--good); }
 .bad { --tone: var(--bad); }
 .float span, .side header { background: var(--tone); }
-.float:hover { filter: brightness(1.15); }
+.float button:hover { filter: brightness(1.15); }
 
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
@@ -159,6 +173,10 @@ footer .note { margin-top: 3rem; font-size: 1rem; color: #cfcbe0; }
 @media (max-width: 48rem) {
   .panel-top { padding: .5rem .5rem .5rem 1rem; gap: .5rem; }
   .panel-list { padding: 0 1rem 2rem; }
+  .panel-top h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel-top select { flex: 1; min-width: 0; max-width: none; }
+  .float span { padding: .75rem .95rem; }
+  .float .lang-toggle { padding: .75rem .9rem; }
   .pair { grid-template-columns: 1fr; gap: .625rem; }
   .stage { grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 1.1rem; padding: 0 1.1rem 0 .9rem; }
   .body { padding: 3.5rem 0 14rem; }

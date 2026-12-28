@@ -6,28 +6,64 @@
   var SVG = "http://www.w3.org/2000/svg";
   // Starts and ends mid-column, so consecutive stages join into one road.
   var ROAD = "M50 0 C50 18 8 20 8 38 C8 58 92 52 92 74 C92 90 50 84 50 100";
-  var BOOKS = { bukhari: "Sahih al-Bukhari", muslim: "Sahih Muslim", tirmidhi: "Jami‘ at-Tirmidhi", abudawud: "Sunan Abi Dawud" };
+
+  var UI = {
+    title: { en: "The Journey: from birth to the hereafter", bn: "সফর: জন্ম থেকে আখিরাত" },
+    quran: { en: "Qur’an", bn: "কুরআন" },
+    bukhari: { en: "Sahih al-Bukhari", bn: "সহীহ বুখারী" },
+    muslim: { en: "Sahih Muslim", bn: "সহীহ মুসলিম" },
+    tirmidhi: { en: "Jami‘ at-Tirmidhi", bn: "জামে আত-তিরমিযী" },
+    abudawud: { en: "Sunan Abi Dawud", bn: "সুনান আবু দাউদ" },
+    wayBack: { en: "The way back: ", bn: "ফেরার পথ: " },
+    good: { en: "Glad tidings: ", bn: "সুসংবাদ: " },
+    bad: { en: "Warning: ", bn: "সতর্কবার্তা: " },
+    reward: { en: "Its reward", bn: "প্রতিদান" },
+    warning: { en: "Its warning", bn: "পরিণাম" },
+    more: { en: "See its glad tidings and warnings", bn: "সুসংবাদ ও সতর্কবার্তা দেখুন" },
+    carry: { en: "Carry with you", bn: "সাথে নিন" },
+    leave: { en: "Leave behind", bn: "ছেড়ে আসুন" }
+  };
+  var GRADES = { "hasan sahih": "হাসান সহীহ", "sahih": "সহীহ", "hasan": "হাসান", "al-Albani": "আলবানী" };
+
+  // Language: a ?lang=bn link, then the saved choice, then the browser's own.
+  function savedLang() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
+  var lang = [new URLSearchParams(location.search).get("lang"), savedLang(),
+    /^bn/i.test(navigator.language) ? "bn" : "en"].find(function (l) { return l === "en" || l === "bn"; });
+
+  function tr(text) { return typeof text === "string" ? text : text[lang] || text.en; }
+  // Bengali digits, without the "a" or "b" of a number like Muslim 93a (the link keeps it).
+  function digits(s) {
+    return lang === "bn" ? s.replace(/[a-z]$/, "").replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }) : s;
+  }
+
+  // Everything that depends on the language registers here and runs again on a switch.
+  var live = [];
+  function bind(fn) { live.push(fn); fn(); }
+  function bindText(node, text) { bind(function () { node.textContent = tr(text); }); return node; }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text) n.textContent = text;
+    if (text) bindText(n, text);
     return n;
   }
 
-  function source(ref) {
+  function grade(text) {
+    return lang === "en" ? text : text.replace(/hasan sahih|sahih|hasan|al-Albani/g, function (g) { return GRADES[g]; });
+  }
+
+  function source(ref, link) {
     var parts = ref.split("|");
     var m = parts[0].trim().split(" ");
-    var a = el("a");
+    var a = link || el("a");
     a.target = "_blank";
     a.rel = "noopener";
-    if (m[0] === "quran") {
-      a.href = "https://quran.com/" + m[1].replace(":", "/");
-      a.textContent = "Qur’an " + m[1].replace("-", "–");
-    } else {
-      a.href = "https://sunnah.com/" + m[0] + ":" + m[1];
-      a.textContent = BOOKS[m[0]] + " " + m[1] + (parts[1] ? ", " + parts[1].trim() : "");
-    }
+    bind(function () {
+      a.href = m[0] === "quran"
+        ? "https://quran.com/" + (lang === "bn" ? "bn/" : "") + m[1].replace(":", "/")
+        : "https://sunnah.com/" + m[0] + ":" + m[1];
+      a.textContent = tr(UI[m[0]]) + " " + digits(m[1].replace("-", "–")) + (parts[1] ? ", " + grade(parts[1].trim()) : "");
+    });
     return a;
   }
 
@@ -41,7 +77,7 @@
     var q = el("blockquote");
     var c = el("cite");
     c.append(source(ref));
-    q.append(el("p", "", "“" + text + "”"), c);
+    q.append(el("p", "", { en: "“" + text.en + "”", bn: "“" + text.bn + "”" }), c);
     return q;
   }
 
@@ -50,7 +86,7 @@
 
   function wayBack(text) {
     var p = el("p", "back");
-    p.append(el("strong", "", "The way back: "), text);
+    p.append(el("strong", "", UI.wayBack), bindText(document.createTextNode(""), text));
     return p;
   }
 
@@ -67,11 +103,11 @@
     var box = el("details", "deed " + type);
     var sum = el("summary");
     sum.append(el("span", "deed-name", side.name),
-      el("span", "hint", type === "good" ? "Its reward" : "Its warning"));
+      el("span", "hint", type === "good" ? UI.reward : UI.warning));
     var body = el("div", "deed-body");
     body.append(el("p", "", side.items[0].text), sources(side.items[0].src));
     if (side.back) body.append(wayBack(side.back));
-    body.append(button("more", "See its glad tidings and warnings", function () { openPanel(cat.id); }));
+    body.append(button("more", UI.more, function () { openPanel(cat.id); }));
     box.append(sum, body);
     return box;
   }
@@ -107,7 +143,7 @@
     var head = el("header");
     head.append(el("h4", "", side.name));
     // Colour alone tells the sides apart on screen, so name them for screen readers.
-    box.setAttribute("aria-label", (type === "good" ? "Glad tidings: " : "Warning: ") + side.name);
+    bind(function () { box.setAttribute("aria-label", tr(UI[type]) + tr(side.name)); });
     var body = el("div", "side-body");
     versesFirst(side.items).forEach(function (it) {
       var item = el("div", "item");
@@ -151,7 +187,9 @@
     var li = el("li");
     li.append(button("", cat.name, function () { goToTopic(cat.id, true); }));
     topicNav.append(li);
-    topicSelect.append(new Option(cat.name, cat.id));
+    var option = el("option", "", cat.name);
+    option.value = cat.id;
+    topicSelect.append(option);
   });
   topicSelect.addEventListener("change", function () { goToTopic(topicSelect.value, true); });
 
@@ -222,7 +260,7 @@
     if (s.src) body.append(sources(s.src));
     if (s.quote) body.append(quote(s.quote.text, s.quote.src));
 
-    var cols = [deedColumn(s, "good", "Carry with you"), deedColumn(s, "bad", "Leave behind")].filter(Boolean);
+    var cols = [deedColumn(s, "good", UI.carry), deedColumn(s, "bad", UI.leave)].filter(Boolean);
     if (cols.length) {
       var deeds = el("div", "deeds");
       cols.forEach(function (c) { deeds.append(c); });
@@ -290,6 +328,69 @@
   window.addEventListener("resize", queue);
   new ResizeObserver(queue).observe(main);
   update();
+
+  // Text written in index.html: English inside the element, Bengali in data-bn.
+  document.querySelectorAll("[data-bn]").forEach(function (n) { bindText(n, { en: n.textContent, bn: n.dataset.bn }); });
+  document.querySelectorAll("[data-bn-label]").forEach(function (n) {
+    var en = n.getAttribute("aria-label");
+    bind(function () { n.setAttribute("aria-label", lang === "bn" ? n.dataset.bnLabel : en); });
+  });
+  document.querySelectorAll("[data-src]").forEach(function (a) { source(a.dataset.src, a); });
+
+  // Keep the reader on the same spot when text of a different length comes in.
+  function keepPlace(items, viewTop, scroller) {
+    var item = items.find(function (n) { return n.getBoundingClientRect().bottom > viewTop; });
+    if (!item) return function () {};
+    var r = item.getBoundingClientRect();
+    var part = r.top < viewTop ? (viewTop - r.top) / r.height : 0;
+    return function () {
+      var now = item.getBoundingClientRect();
+      var shift = r.top < viewTop ? now.top + part * now.height - viewTop : now.top - r.top;
+      scroller.scrollBy({ top: shift, behavior: "instant" });
+    };
+  }
+
+  function setLang(next) {
+    if (next === lang) return;
+    var places = [keepPlace(Array.from(document.querySelectorAll(".hero, .body > *, footer > *")), window.innerHeight * 0.35, window)];
+    if (panel.open) {
+      places.push(keepPlace(Array.from(list.querySelectorAll(".topic > h3, .side")), list.getBoundingClientRect().top, list));
+    }
+    lang = next;
+    try { localStorage.setItem("lang", lang); } catch (e) { /* the choice just won't be remembered */ }
+    var url = new URL(location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", lang);
+      history.replaceState(history.state, "", url);
+    }
+    live.forEach(function (fn) { fn(); });
+    function restoreAll() { places.forEach(function (restore) { restore(); }); }
+    restoreAll();
+    // Fonts for the new language may arrive late and move the text again.
+    var moved = false;
+    ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (type) {
+      window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+    });
+    document.fonts.ready.then(function () { if (!moved) restoreAll(); });
+  }
+
+  bind(function () {
+    document.documentElement.lang = lang;
+    document.title = tr(UI.title);
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    document.querySelectorAll(".lang-toggle").forEach(function (b) {
+      b.lang = lang === "bn" ? "en" : "bn";
+      b.textContent = lang === "bn" ? "English" : "বাংলা";
+    });
+  });
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+  document.querySelectorAll(".lang-toggle").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(lang === "bn" ? "en" : "bn"); });
+  });
 
   // Stages are created after load, so honour links such as #marriage here.
   if (location.hash) {

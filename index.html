@@ -10,53 +10,59 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d2247'/><circle cx='16' cy='17' r='7' fill='%23ffd58a'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans:wght@400;500;700&family=Amiri&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Alegreya+Sans:wght@400;500;700&family=Amiri&family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- data-bn holds the Bengali for the English text of the same element. -->
   <header class="hero">
+    <div class="lang" role="group" aria-label="Language / ভাষা"><button type="button" lang="en" data-lang="en">English</button><button type="button" lang="bn" data-lang="bn">বাংলা</button></div>
     <div class="hero-text">
-      <h1>The Journey</h1>
+      <h1 data-bn="সফর">The Journey</h1>
       <blockquote>
-        <p>“Be in this world as if you were a stranger or a traveler.”</p>
-        <cite><a href="https://sunnah.com/bukhari:6416" target="_blank" rel="noopener">Sahih al-Bukhari 6416</a></cite>
+        <p data-bn="“তুমি দুনিয়াতে এমনভাবে থাকো, যেন তুমি একজন অপরিচিত বা পথিক।”">“Be in this world as if you were a stranger or a traveler.”</p>
+        <cite><a data-src="bukhari 6416" href="https://sunnah.com/bukhari:6416" target="_blank" rel="noopener">Sahih al-Bukhari 6416</a></cite>
       </blockquote>
-      <p>Every person walks the same road, from birth to the meeting with Allah. What differs is what each of us carries. Scroll to walk it, and open a deed to see where it leads.</p>
+      <p data-bn="সব মানুষ একই পথে হাঁটে, জন্ম থেকে আল্লাহর সাথে সাক্ষাৎ পর্যন্ত। পার্থক্য শুধু কে কী সাথে নিয়ে যাচ্ছে। স্ক্রল করে এই পথে চলুন, আর যেকোনো আমল খুলে দেখুন তা কোথায় নিয়ে যায়।">Every person walks the same road, from birth to the meeting with Allah. What differs is what each of us carries. Scroll to walk it, and open a deed to see where it leads.</p>
       <blockquote>
-        <p>“And take provisions, but indeed, the best provision is fear of Allah.”</p>
-        <cite><a href="https://quran.com/2/197" target="_blank" rel="noopener">Qur’an 2:197</a></cite>
+        <p data-bn="“আর তোমরা পাথেয় সংগ্রহ কর। নিশ্চয় সবচেয়ে উত্তম পাথেয় হচ্ছে তাকওয়া।”">“And take provisions, but indeed, the best provision is fear of Allah.”</p>
+        <cite><a data-src="quran 2:197" href="https://quran.com/2/197" target="_blank" rel="noopener">Qur’an 2:197</a></cite>
       </blockquote>
     </div>
   </header>
 
-  <nav class="stops" aria-label="Stages of the journey"><ol id="stops"></ol></nav>
+  <nav class="stops" aria-label="Stages of the journey" data-bn-label="সফরের ধাপসমূহ"><ol id="stops"></ol></nav>
 
   <main id="journey">
     <noscript><p class="noscript">This page needs JavaScript to show the stages of the journey.</p></noscript>
   </main>
 
   <footer>
-    <h2>You are still on the road</h2>
+    <h2 data-bn="আপনি এখনো পথেই আছেন">You are still on the road</h2>
     <blockquote>
-      <p>“O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins.”</p>
-      <cite><a href="https://quran.com/39/53" target="_blank" rel="noopener">Qur’an 39:53</a></cite>
+      <p data-bn="“হে আমার বান্দাগণ! তোমরা যারা নিজেদের প্রতি অবিচার করেছ, আল্লাহর অনুগ্রহ হতে নিরাশ হয়ো না; নিশ্চয় আল্লাহ সমস্ত গোনাহ ক্ষমা করে দেবেন।”">“O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins.”</p>
+      <cite><a data-src="quran 39:53" href="https://quran.com/39/53" target="_blank" rel="noopener">Qur’an 39:53</a></cite>
     </blockquote>
-    <p>As long as you are reading this, the door of repentance is open and there are provisions left to gather.</p>
-    <p class="note">Qur’an quotations are from the Saheeh International translation. Hadith are summarised in plain English, so follow each link for the full wording. This page is a reminder, not a fatwa. No one can say what a particular person’s end will be; that judgement belongs to Allah alone. For rulings, ask a qualified scholar.</p>
+    <p data-bn="আপনি যেহেতু এটি পড়ছেন, তাওবার দরজা এখনো খোলা, আর পাথেয় সংগ্রহের সময়ও এখনো আছে।">As long as you are reading this, the door of repentance is open and there are provisions left to gather.</p>
+    <p class="note" data-bn="কুরআনের উদ্ধৃতি ড. আবু বকর মুহাম্মাদ যাকারিয়ার অনুবাদ থেকে নেওয়া। হাদীসগুলো সহজ ভাষায় সংক্ষেপে লেখা, তাই পূর্ণ বর্ণনার জন্য লিংকগুলো দেখুন। এই পাতা একটি স্মরণিকা, ফতোয়া নয়। কোনো নির্দিষ্ট মানুষের পরিণতি কী হবে তা কেউ বলতে পারে না; সে ফয়সালা একমাত্র আল্লাহর। বিধানের জন্য যোগ্য আলিমকে জিজ্ঞেস করুন।">Qur’an quotations are from the Saheeh International translation. Hadith are summarised in plain English, so follow each link for the full wording. This page is a reminder, not a fatwa. No one can say what a particular person’s end will be; that judgement belongs to Allah alone. For rulings, ask a qualified scholar.</p>
   </footer>
 
-  <button type="button" class="float" id="open-panel">
-    <span class="good">Glad tidings</span><span class="bad">Warnings</span>
-  </button>
+  <div class="float">
+    <button type="button" id="open-panel">
+      <span class="good" data-bn="সুসংবাদ">Glad tidings</span><span class="bad" data-bn="সতর্কবার্তা">Warnings</span>
+    </button>
+    <button type="button" class="lang-toggle"></button>
+  </div>
 
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="panel-top">
-      <h2 id="panel-title">Glad tidings and warnings</h2>
-      <select id="topic-select" aria-label="Go to topic"></select>
-      <button type="button" class="close" aria-label="Close">×</button>
+      <h2 id="panel-title" data-bn="সুসংবাদ ও সতর্কবার্তা">Glad tidings and warnings</h2>
+      <select id="topic-select" aria-label="Go to topic" data-bn-label="বিষয়ে যান"></select>
+      <button type="button" class="lang-toggle"></button>
+      <button type="button" class="close" aria-label="Close" data-bn-label="বন্ধ করুন">×</button>
     </div>
     <div class="panel-main">
-      <nav aria-label="Topics"><ul id="topic-nav"></ul></nav>
+      <nav aria-label="Topics" data-bn-label="বিষয়সমূহ"><ul id="topic-nav"></ul></nav>
       <div class="panel-list" id="panel-list"></div>
     </div>
   </dialog>
